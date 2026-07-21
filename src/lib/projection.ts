@@ -16,6 +16,7 @@ export function project(
   const annualInflation = annualInflationPercent / 100;
   const monthlyRate = annualReturn / 12;
   const months = years * 12;
+  const contribution = Math.max(0, monthlyContribution);
 
   const points: ProjectionPoint[] = [
     {
@@ -30,8 +31,8 @@ export function project(
   let contributed = startingBalance;
 
   for (let month = 1; month <= months; month++) {
-    balance = balance * (1 + monthlyRate) + monthlyContribution;
-    contributed += monthlyContribution;
+    balance = balance * (1 + monthlyRate) + contribution;
+    contributed += contribution;
 
     if (month % 12 === 0) {
       const year = month / 12;
