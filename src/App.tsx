@@ -1,12 +1,14 @@
 import { BudgetSection } from '@/components/budget/BudgetSection';
+import { ProfileSwitcher } from '@/components/profile/ProfileSwitcher';
 import { InvestmentSection } from '@/components/projection/InvestmentSection';
 import { useBudgetStore } from '@/store/useBudgetStore';
 
 export function App() {
-  const reset = useBudgetStore((s) => s.reset);
+  const reset = useBudgetStore((s) => s.resetCurrentProfile);
+  const currentProfile = useBudgetStore((s) => s.getCurrentProfile());
 
   const handleReset = () => {
-    if (window.confirm('Reset all inputs to their defaults? This will clear your saved data.')) {
+    if (window.confirm(`Reset "${currentProfile.name}" to its defaults?`)) {
       reset();
     }
   };
@@ -19,16 +21,19 @@ export function App() {
             <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               FinDash
             </h1>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-accent-soft hover:text-accent"
-            >
-              Reset to defaults
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <ProfileSwitcher />
+              <button
+                type="button"
+                onClick={handleReset}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-accent-soft hover:text-accent"
+              >
+                Reset to defaults
+              </button>
+            </div>
           </div>
           <p className="mt-1 text-sm text-text-secondary">
-            Personal budget and investment projection
+            {currentProfile.name} — personal budget and investment projection
           </p>
         </div>
       </header>
