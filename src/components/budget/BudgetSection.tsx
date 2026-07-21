@@ -1,6 +1,8 @@
 import { CategoryList } from './CategoryList';
 import { IncomeInput } from './IncomeInput';
 import { VacationInput } from './VacationInput';
+import { BudgetSummary } from './BudgetSummary';
+import { SavingsYearChart } from './SavingsYearChart';
 
 export function BudgetSection() {
   return (
@@ -12,6 +14,12 @@ export function BudgetSection() {
       </div>
       <div className="mt-6">
         <CategoryList />
+      </div>
+      <div className="mt-6">
+        <BudgetSummary />
+      </div>
+      <div className="mt-6">
+        <SavingsYearChart />
       </div>
     </section>
   );
