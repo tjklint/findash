@@ -1,4 +1,5 @@
 import { InvestmentControls } from './InvestmentControls';
+import { ProjectionChart } from './ProjectionChart';
 import { ProjectionSummary } from './ProjectionSummary';
 
 export function InvestmentSection() {
@@ -15,9 +16,7 @@ export function InvestmentSection() {
         </div>
       </div>
       <div className="mt-6">
-        <p className="text-xs text-text-secondary">
-          Projection chart coming next.
-        </p>
+        <ProjectionChart />
       </div>
     </section>
   );
