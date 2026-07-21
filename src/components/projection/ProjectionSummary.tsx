@@ -5,10 +5,7 @@ import { formatCurrency } from '@/lib/format';
 import { SummaryCard } from '../ui/SummaryCard';
 
 export function ProjectionSummary() {
-  const income = useBudgetStore((s) => s.income);
-  const categories = useBudgetStore((s) => s.categories);
-  const vacation = useBudgetStore((s) => s.vacation);
-  const projector = useBudgetStore((s) => s.projector);
+  const { income, categories, vacation, projector } = useBudgetStore((s) => s.getCurrentProfile());
 
   const contribution = Math.max(0, monthlyLeftover(income, categories, vacation));
   const projection = project(

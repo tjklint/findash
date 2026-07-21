@@ -12,9 +12,7 @@ import { cumulativeMonthlySavings } from '@/lib/budget';
 import { formatCurrency } from '@/lib/format';
 
 export function SavingsYearChart() {
-  const income = useBudgetStore((s) => s.income);
-  const categories = useBudgetStore((s) => s.categories);
-  const vacation = useBudgetStore((s) => s.vacation);
+  const { income, categories, vacation } = useBudgetStore((s) => s.getCurrentProfile());
   const data = cumulativeMonthlySavings(income, categories, vacation);
 
   const max = Math.max(...data.map((d) => d.cumulative), 0);

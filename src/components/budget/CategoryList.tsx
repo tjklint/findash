@@ -3,7 +3,7 @@ import { useBudgetStore } from '@/store/useBudgetStore';
 import { NumberInput } from '../ui/NumberInput';
 
 export function CategoryList() {
-  const categories = useBudgetStore((s) => s.categories);
+  const categories = useBudgetStore((s) => s.getCurrentProfile().categories);
   const setCategoryName = useBudgetStore((s) => s.setCategoryName);
   const setCategoryAmount = useBudgetStore((s) => s.setCategoryAmount);
   const addCategory = useBudgetStore((s) => s.addCategory);

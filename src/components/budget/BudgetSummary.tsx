@@ -10,9 +10,7 @@ import { formatCurrency, formatPercent } from '@/lib/format';
 import { SummaryCard } from '../ui/SummaryCard';
 
 export function BudgetSummary() {
-  const income = useBudgetStore((s) => s.income);
-  const categories = useBudgetStore((s) => s.categories);
-  const vacation = useBudgetStore((s) => s.vacation);
+  const { income, categories, vacation } = useBudgetStore((s) => s.getCurrentProfile());
 
   const leftover = monthlyLeftover(income, categories, vacation);
   const isNegative = leftover < 0;
