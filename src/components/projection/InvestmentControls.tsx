@@ -7,10 +7,7 @@ const MIN_YEARS = 1;
 const MAX_YEARS = 40;
 
 export function InvestmentControls() {
-  const income = useBudgetStore((s) => s.income);
-  const categories = useBudgetStore((s) => s.categories);
-  const vacation = useBudgetStore((s) => s.vacation);
-  const projector = useBudgetStore((s) => s.projector);
+  const { income, categories, vacation, projector } = useBudgetStore((s) => s.getCurrentProfile());
   const setProjector = useBudgetStore((s) => s.setProjector);
 
   const monthlyContribution = Math.max(0, monthlyLeftover(income, categories, vacation));
