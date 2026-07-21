@@ -1,8 +1,8 @@
-import { useBudgetStore } from './store/useBudgetStore';
+import { BudgetSection } from '@/components/budget/BudgetSection';
+import { useBudgetStore } from '@/store/useBudgetStore';
 
 export function App() {
-  const income = useBudgetStore((s) => s.income);
-  const vacation = useBudgetStore((s) => s.vacation);
+  const reset = useBudgetStore((s) => s.reset);
 
   return (
     <div className="min-h-screen bg-bg-base text-text-primary">
@@ -14,7 +14,7 @@ export function App() {
             </h1>
             <button
               type="button"
-              onClick={() => useBudgetStore.getState().reset()}
+              onClick={reset}
               className="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-accent-soft hover:text-accent"
             >
               Reset to defaults
@@ -28,12 +28,7 @@ export function App() {
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-2">
-          <section className="rounded-2xl border border-border bg-bg-surface p-6 shadow-sm">
-            <h2 className="font-display text-xl font-semibold">Monthly budget</h2>
-            <p className="mt-4 text-sm text-text-secondary">
-              Income: {income} · Vacation: {vacation}
-            </p>
-          </section>
+          <BudgetSection />
 
           <section className="rounded-2xl border border-border bg-bg-surface p-6 shadow-sm">
             <h2 className="font-display text-xl font-semibold">If I kept this up</h2>

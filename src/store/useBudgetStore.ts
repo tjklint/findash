@@ -19,6 +19,13 @@ export interface BudgetState {
   categories: Category[];
   vacation: number;
   projector: ProjectorSettings;
+  setIncome: (income: number) => void;
+  setVacation: (vacation: number) => void;
+  setCategoryAmount: (id: string, amount: number) => void;
+  setCategoryName: (id: string, name: string) => void;
+  addCategory: (name: string) => void;
+  deleteCategory: (id: string) => void;
+  setProjector: (patch: Partial<ProjectorSettings>) => void;
   reset: () => void;
 }
 
@@ -56,6 +63,32 @@ export const useBudgetStore = create<BudgetState>()(
   persist(
     (set) => ({
       ...initialState,
+      setIncome: (income) => set({ income }),
+      setVacation: (vacation) => set({ vacation }),
+      setCategoryAmount: (id, amount) =>
+        set((state) => ({
+          categories: state.categories.map((cat) =>
+            cat.id === id ? { ...cat, amount } : cat
+          ),
+        })),
+      setCategoryName: (id, name) =>
+        set((state) => ({
+          categories: state.categories.map((cat) =>
+            cat.id === id ? { ...cat, name } : cat
+          ),
+        })),
+      addCategory: (name) =>
+        set((state) => ({
+          categories: [...state.categories, createCategory(name)],
+        })),
+      deleteCategory: (id) =>
+        set((state) => ({
+          categories: state.categories.filter((cat) => cat.id !== id),
+        })),
+      setProjector: (patch) =>
+        set((state) => ({
+          projector: { ...state.projector, ...patch },
+        })),
       reset: () => set(initialState),
     }),
     {
