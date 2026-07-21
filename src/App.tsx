@@ -1,4 +1,5 @@
 import { BudgetSection } from '@/components/budget/BudgetSection';
+import { InvestmentSection } from '@/components/projection/InvestmentSection';
 import { useBudgetStore } from '@/store/useBudgetStore';
 
 export function App() {
@@ -30,10 +31,7 @@ export function App() {
         <div className="grid gap-8 lg:grid-cols-2">
           <BudgetSection />
 
-          <section className="rounded-2xl border border-border bg-bg-surface p-6 shadow-sm">
-            <h2 className="font-display text-xl font-semibold">If I kept this up</h2>
-            <p className="mt-4 text-sm text-text-secondary">Projector coming soon.</p>
-          </section>
+          <InvestmentSection />
         </div>
       </main>
 

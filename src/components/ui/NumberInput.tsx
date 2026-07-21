@@ -6,6 +6,7 @@ interface NumberInputProps {
   onChange: (value: number) => void;
   min?: number;
   max?: number;
+  step?: number | string;
   placeholder?: string;
   prefix?: string;
   suffix?: string;
@@ -19,6 +20,7 @@ export function NumberInput({
   onChange,
   min = 0,
   max,
+  step = 1,
   placeholder,
   prefix,
   suffix,
@@ -64,7 +66,7 @@ export function NumberInput({
           inputMode="numeric"
           min={min}
           max={max}
-          step="1"
+          step={step}
           value={value === 0 ? '' : value}
           placeholder={placeholder}
           onChange={handleChange}
