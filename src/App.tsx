@@ -5,17 +5,23 @@ import { useBudgetStore } from '@/store/useBudgetStore';
 export function App() {
   const reset = useBudgetStore((s) => s.reset);
 
+  const handleReset = () => {
+    if (window.confirm('Reset all inputs to their defaults? This will clear your saved data.')) {
+      reset();
+    }
+  };
+
   return (
     <div className="min-h-screen bg-bg-base text-text-primary">
       <header className="border-b border-border bg-bg-surface">
         <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               FinDash
             </h1>
             <button
               type="button"
-              onClick={reset}
+              onClick={handleReset}
               className="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-accent-soft hover:text-accent"
             >
               Reset to defaults
