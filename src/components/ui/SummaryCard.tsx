@@ -20,7 +20,7 @@ export function SummaryCard({ label, value, tone = 'neutral', highlight = false 
       <p className={`font-medium uppercase tracking-wide text-text-secondary ${highlight ? 'text-sm' : 'text-xs'}`}>
         {label}
       </p>
-      <p className={`mt-1 font-display font-semibold tracking-tight ${toneClasses[tone]} ${highlight ? 'text-4xl' : 'text-2xl'}`}>
+      <p className={`mt-1 break-words font-display font-semibold tracking-tight ${toneClasses[tone]} ${highlight ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>
         {value}
       </p>
     </div>
