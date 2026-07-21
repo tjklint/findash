@@ -8,13 +8,15 @@ A personal budget and investment projection tool that runs entirely in your brow
 
 - **Monthly budget:** Enter your income, vacation savings, and custom expense categories. See live totals, savings rate, and a cumulative savings chart across the year.
 - **Investment projector:** Project your invested leftover contributions forward up to 40 years. Compare nominal value, today's-dollar value, and total contributions, with the "inflation gap" shaded between the two value lines.
+- **Multiple pages:** Keep several budgets in one browser (e.g., yours, your partner's, a combined view). Each page is independent.
+- **Share and combine:** Export any page as JSON, send it to someone, and import it on another device. Combine two JSON pages into a single merged budget.
 - Everything recalculates instantly as you type or drag the slider.
-- A reset button restores all inputs to their defaults after confirming.
+- A reset button restores the current page to its defaults after confirming.
 
 ## Tech stack
 
 - [Vite](https://vitejs.dev/) + [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- State: [Zustand](https://github.com/pmndrs/zustand) with the `persist` middleware (storage key `findash-v1`, version `1`)
+- State: [Zustand](https://github.com/pmndrs/zustand) with the `persist` middleware (storage key `findash-v1`, version `2`)
 - Charts: [Recharts](https://recharts.org/)
 - Styling: [Tailwind CSS](https://tailwindcss.com/)
 - Fonts: Space Grotesk (display) and Inter (body) via [Fontsource](https://fontsource.org/)
