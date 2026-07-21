@@ -16,7 +16,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-bg-base text-text-primary">
       <header className="border-b border-border bg-bg-surface">
-        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               FinDash
@@ -38,7 +38,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-2">
           <BudgetSection />
 
@@ -47,7 +47,7 @@ export function App() {
       </main>
 
       <footer className="border-t border-border bg-bg-surface py-6">
-        <div className="mx-auto max-w-5xl px-4 text-xs text-text-secondary sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 text-xs text-text-secondary sm:px-6 lg:px-8">
           Steady-average returns are an assumption; real markets fluctuate. This is an estimate,
           not financial advice.
         </div>
