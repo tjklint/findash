@@ -9,10 +9,7 @@ import {
 } from 'recharts';
 import { useBudgetStore } from '@/store/useBudgetStore';
 import { cumulativeMonthlySavings } from '@/lib/budget';
-
-function formatCurrency(value: number): string {
-  return `$${Math.round(value).toLocaleString()}`;
-}
+import { formatCurrency } from '@/lib/format';
 
 export function SavingsYearChart() {
   const income = useBudgetStore((s) => s.income);

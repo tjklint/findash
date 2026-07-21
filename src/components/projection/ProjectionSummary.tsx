@@ -1,11 +1,8 @@
 import { useBudgetStore } from '@/store/useBudgetStore';
 import { monthlyLeftover } from '@/lib/budget';
 import { project } from '@/lib/projection';
+import { formatCurrency } from '@/lib/format';
 import { SummaryCard } from '../ui/SummaryCard';
-
-function formatCurrency(value: number): string {
-  return `$${Math.round(value).toLocaleString()}`;
-}
 
 export function ProjectionSummary() {
   const income = useBudgetStore((s) => s.income);
@@ -29,24 +26,27 @@ export function ProjectionSummary() {
   const inflationLoss = final.nominal - final.real;
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <SummaryCard label="Final value" value={formatCurrency(final.nominal)} tone="neutral" />
+    <div className="space-y-3">
       <SummaryCard
         label="Value in today's dollars"
         value={formatCurrency(final.real)}
         tone="accent"
+        highlight
       />
-      <SummaryCard label="Total contributed" value={formatCurrency(final.contributed)} />
-      <SummaryCard
-        label="Growth from returns"
-        value={formatCurrency(growth)}
-        tone={growth > 0 ? 'positive' : 'neutral'}
-      />
-      <SummaryCard
-        label="Lost to inflation"
-        value={formatCurrency(inflationLoss)}
-        tone={inflationLoss > 0 ? 'negative' : 'neutral'}
-      />
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <SummaryCard label="Final value" value={formatCurrency(final.nominal)} />
+        <SummaryCard label="Total contributed" value={formatCurrency(final.contributed)} />
+        <SummaryCard
+          label="Growth from returns"
+          value={formatCurrency(growth)}
+          tone={growth > 0 ? 'positive' : 'neutral'}
+        />
+        <SummaryCard
+          label="Lost to inflation"
+          value={formatCurrency(inflationLoss)}
+          tone={inflationLoss > 0 ? 'negative' : 'neutral'}
+        />
+      </div>
     </div>
   );
 }

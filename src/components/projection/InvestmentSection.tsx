@@ -18,6 +18,10 @@ export function InvestmentSection() {
       <div className="mt-6">
         <ProjectionChart />
       </div>
+      <p className="mt-6 text-xs leading-relaxed text-text-secondary">
+        Steady-average returns are an assumption; real markets fluctuate. This is an estimate, not
+        financial advice.
+      </p>
     </section>
   );
 }

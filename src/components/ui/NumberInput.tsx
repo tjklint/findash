@@ -48,13 +48,12 @@ export function NumberInput({
 
   return (
     <div className="w-full">
-      <label
-        htmlFor={id}
-        className="block text-sm font-medium text-text-secondary"
-      >
-        {label}
-      </label>
-      <div className="relative mt-1">
+      {label && (
+        <label htmlFor={id} className="block text-sm font-medium text-text-secondary">
+          {label}
+        </label>
+      )}
+      <div className={`relative ${label ? 'mt-1' : ''}`}>
         {prefix && (
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">
             {prefix}

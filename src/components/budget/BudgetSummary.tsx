@@ -6,15 +6,8 @@ import {
   totalSavedOverYear,
   vacationFundByYearEnd,
 } from '@/lib/budget';
+import { formatCurrency, formatPercent } from '@/lib/format';
 import { SummaryCard } from '../ui/SummaryCard';
-
-function formatCurrency(value: number): string {
-  return `$${Math.round(value).toLocaleString()}`;
-}
-
-function formatPercent(value: number): string {
-  return `${Math.round(value * 100)}%`;
-}
 
 export function BudgetSummary() {
   const income = useBudgetStore((s) => s.income);

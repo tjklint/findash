@@ -11,6 +11,7 @@ import {
 import { useBudgetStore } from '@/store/useBudgetStore';
 import { monthlyLeftover } from '@/lib/budget';
 import { project } from '@/lib/projection';
+import { formatCurrency } from '@/lib/format';
 
 interface ChartPoint {
   year: number;
@@ -18,10 +19,6 @@ interface ChartPoint {
   real: number;
   contributed: number;
   gap: number;
-}
-
-function formatCurrency(value: number): string {
-  return `$${Math.round(value).toLocaleString()}`;
 }
 
 export function ProjectionChart() {
